@@ -1,6 +1,6 @@
 # 开源项目方法来源
 
-这里保留调研证据及技术出处。现行流程入口见 [见木 UI 蒸馏工具](distillation-toolkit.md) 和 [设计交付](design-delivery.md)。 [逐仓来源与覆盖](../design/alchaincyf-inventory.md)
+这里保留调研证据及技术出处。现行流程入口见 [建木蒸馏工具](distillation-toolkit.md) 和 [建木后台设计交付](design-delivery.md)。 [逐仓来源与覆盖](../design/alchaincyf-inventory.md)
 
 ## 提炼有区分度的规则
 
@@ -16,7 +16,7 @@
 
 ## 动效、3D 与带时间的取证
 
-先做代表静帧，再拆按时间变化的要素。记录原始帧率、起止时间、坐标系、输入动作、状态和前后帧。用均匀抽帧或相邻帧差找转场与静止区，从关键帧核对同一元素的位置、遮挡和可读性。为元素和镜头指定稳定标识，把评审意见定位到时间与对象。Lumen 的时间状态、渲染、色板与验收应能互相追溯。 [动效取证实现](https://github.com/alchaincyf/huashu-art-motion/blob/main/scripts/analyze/breakdown.py) · [影片门禁](https://github.com/alchaincyf/huashu-art-motion/blob/main/scripts/film_gate.py) · [逐帧编辑与渲染契约](https://github.com/alchaincyf/huashu-motion/blob/main/skills/huashu-motion/SKILL.md)
+先做代表静帧，再拆按时间变化的要素。记录原始帧率、起止时间、坐标系、输入动作、状态和前后帧。用均匀抽帧或相邻帧差找转场与静止区，从关键帧核对同一元素的位置、遮挡和可读性。为元素和镜头指定稳定标识，把评审意见定位到时间与对象。建木环境主题的时间状态、渲染、色板与验收应能互相追溯。 [动效取证实现](https://github.com/alchaincyf/huashu-art-motion/blob/main/scripts/analyze/breakdown.py) · [影片门禁](https://github.com/alchaincyf/huashu-art-motion/blob/main/scripts/film_gate.py) · [逐帧编辑与渲染契约](https://github.com/alchaincyf/huashu-motion/blob/main/skills/huashu-motion/SKILL.md)
 
 有 3D 场景时，把主体、坐标、机位和镜头时间保存在同一份场景记录，让白模、提示词、预览和检查使用同一组参数。资产按用途检查体积、网格面数、贴图、比例、朝向和骨骼。录屏保留原件与点击事件，按相同参数生成预览与导出。 [机位求解器](https://github.com/alchaincyf/seedance-skill/blob/main/engine/solver.mjs) · [提示词生成器](https://github.com/alchaincyf/seedance-skill/blob/main/engine/make_prompt.mjs) · [场景约定](https://github.com/alchaincyf/seedance-skill/blob/main/references/scene-spec.md) · [多视角资产预检](https://github.com/alchaincyf/3d-vibe-coding-handbook/blob/master/scripts/render_glb6.py) · [录屏导出](https://github.com/alchaincyf/HuaRec/blob/master/editor/exporter.js)
 
@@ -26,7 +26,7 @@
 
 ## 命令与数据格式
 
-从项目根目录运行。所有 JSON 由执行者按实际证据填写，脚本输出结果可与规则和截图一起归档。上游的实验隔离、匿名比较和保留判定已按见木 UI 的开发样本及留出样本重写。 [达尔文评测协议](https://github.com/alchaincyf/darwin-skill/blob/master/references/eval-protocol.md) · [达尔文实现](https://github.com/alchaincyf/darwin-skill/blob/master/scripts/darwin.py) · [本项目实现](../scripts/distill.mjs)
+从项目根目录运行。所有 JSON 由执行者按实际证据填写，脚本输出结果可与规则和截图一起归档。上游的实验隔离、匿名比较和保留判定已按建木的开发样本及留出样本重写。 [达尔文评测协议](https://github.com/alchaincyf/darwin-skill/blob/master/references/eval-protocol.md) · [达尔文实现](https://github.com/alchaincyf/darwin-skill/blob/master/scripts/darwin.py) · [本项目实现](../scripts/distill.mjs)
 
 ```sh
 node scripts/distill.mjs audit evidence.json

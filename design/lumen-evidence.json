@@ -1,7 +1,8 @@
 {
   "design": {
-    "name": "jianmu-lumen-workspace",
-    "description": "在环境驱动的工作台应用 Lumen 构图、主题联动与可读性规则。",
+    "name": "jianmu-environment-theme",
+    "title": "建木环境主题",
+    "description": "在环境驱动的工作台应用建木环境主题的构图、联动与可读性规则。",
     "scope": "适用于有环境展示与读数交互的桌面工作台。规则基于 Lumen 单场景，跨站迁移待验。",
     "assets": [
       { "path": "../assets/lumen.js", "usage": "主题引擎。使用 createThemeEngine 建立状态，使用 bindSkyOrb 按需绑定手柄。业务数据从宿主项目读取。" },

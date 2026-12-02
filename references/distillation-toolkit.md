@@ -1,4 +1,4 @@
-# 见木 UI 蒸馏工具
+# 建木蒸馏工具
 
 从 skill 仓库根目录运行。命令使用 Node.js 22 标准库。日常设计交付用视觉采样和任务验收。需要提炼可迁移规则时，从素材采集接到规则包导出。设计语言升级、跨站对照或性能验证可启用对应实验。
 
@@ -12,9 +12,16 @@ node scripts/distill.mjs bundle evidence.json '<新的规则包目录>'
 
 `collect` 递归读取截图与视频，登记相对路径和 SHA-256，并按文件内容提取 PNG 和 JPEG 的存储像素尺寸。其他已识别扩展名仍可入册，尺寸需另查。原图分组由执行者填写，同一页面、主题的多个状态或有重复内容的素材使用同一组。保存清单后沿用已分配的样本 ID。图像像素、EXIF 方向和浏览器 CSS 视口各自记录。
 
+```powershell
+node scripts/distill.mjs collect-repo '<本地 Git 仓库>' README.md src tests | Set-Content -Encoding utf8 repo-evidence.json
+node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./skill-evaluation
+```
+
+`collect-repo` 接受仓库根目录和至少一条文件或目录路径。使用 `.` 可收录整个提交。输出包含固定的 `HEAD` 提交、路径和 Git blob ID。使用 `git show '<提交>:<路径>'` 读取证据，再补分组、观察、规则与验收。仓库外的素材可手工加入清单。
+
 `audit` 核对样本、观察和规则的引用关系。同一组的素材只能进入同一集合。字节相同的文件也必须归于同一组。页面规则至少有一组已观察、测量或确认的开发证据，跨页面规则至少有两组。样本不足时先以场景规则交付。资料盘点完成后，可以另存当前任务范围内的样本；封存样本仅供后续验收。
 
-`bundle` 使用同一套证据检查，生成能随新项目调用的 `SKILL.md` 和 `DESIGN.md`。正文包括设计取舍、可替换范围、验收断言和证据位置。若需一起交付实现，在 `design.assets` 中为每个文件填写 `path` 和 `usage`。路径从清单所在目录解析，选定文件复制到包内 `assets/`，入口会链接每个文件及其用途。输出目录使用新路径。运行结果中的统计对应清单检查，实际渲染、操作和跨站迁移在验收表记录。
+`bundle` 从两种元数据选一项。通用 `distillation` 生成 `SKILL.md` 和 `RULES.md`，视觉 `design` 生成 `SKILL.md` 和 `DESIGN.md`。正文记录执行办法、取舍、可替换范围、验收断言和证据位置。两者均可在 `assets` 中为每个实现文件填写 `path` 和 `usage`。路径相对清单目录，文件复制到包内 `assets/` 并在入口标明用途。输出目录使用新路径。 [通用清单示例](../design/skill-evaluation-evidence.json)
 
 ```json
 {

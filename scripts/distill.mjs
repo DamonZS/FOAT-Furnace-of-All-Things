@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash, randomInt } from 'node:crypto';
 import { cpSync, createReadStream, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
@@ -60,6 +61,28 @@ async function collect(input) {
   }
   requireValue(samples.length > 0, 'no supported images or videos found');
   print({ sourceRoot: root, samples, observations: [], rules: [] });
+}
+
+function collectRepo(input, paths) {
+  const root = execFileSync('git', ['-C', resolve(input), 'rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
+  const revision = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD^{commit}'], { encoding: 'utf8' }).trim();
+  const tree = execFileSync('git', ['-C', root, 'ls-tree', '-r', '--full-tree', '-z', revision, '--', ...paths], { encoding: 'utf8' });
+  const samples = [];
+  for (const entry of tree.split('\0')) {
+    const match = /^100\d{3} blob ([0-9a-f]+)\t([\s\S]+)$/.exec(entry);
+    if (!match) continue;
+    const [, gitBlob, filePath] = match;
+    samples.push({
+      id: `repo-${samples.length + 1}`,
+      source: `${revision}:${filePath}`,
+      path: filePath,
+      gitBlob,
+      group: null,
+      split: null,
+    });
+  }
+  requireValue(samples.length > 0, 'no tracked regular files matched the requested paths');
+  print({ sourceRoot: root, revision, samples, observations: [], rules: [] });
 }
 
 function readImageDimensions(bytes) {
@@ -125,15 +148,22 @@ function validateEvidence(manifest) {
 function bundle(input, output) {
   const manifest = readJson(input);
   const summary = validateEvidence(manifest);
-  const { name, description, scope, assets = [] } = manifest.design ?? {};
-  requireValue(typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) && name.length <= 64, 'design needs a lowercase skill name');
-  requireValue(typeof description === 'string' && description.trim() && typeof scope === 'string' && scope.trim(), 'design needs description and scope');
+  const isGeneral = manifest.distillation !== undefined;
+  requireValue(!isGeneral || manifest.design === undefined, 'bundle accepts either distillation or design metadata');
+  const metadata = isGeneral ? manifest.distillation : manifest.design;
+  const { name, description, scope, title = name, assets = [] } = metadata ?? {};
+  requireValue(typeof name === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) && name.length <= 64, 'bundle needs a lowercase skill name');
+  requireValue(typeof description === 'string' && description.trim() && typeof scope === 'string' && scope.trim(), 'bundle needs description and scope');
+  requireValue(typeof title === 'string' && title.trim() && !/[\r\n]/.test(title), 'bundle title must be a single line');
   requireValue(manifest.rules.length > 0, 'bundle needs at least one evidence-backed rule');
   const implementation = bundleAssets(assets, dirname(resolve(input)));
+  const documentName = isGeneral ? 'RULES.md' : 'DESIGN.md';
+  const documentTitle = isGeneral ? '蒸馏规则' : '设计规则';
+  const scopeLabels = isGeneral ? { system: '跨场景规则', page: '单场景规则' } : { system: '跨页面规则', page: '页面或场景规则' };
 
   const details = [
     ['appliesWhen', '适用条件'],
-    ['decision', '设计选择'],
+    ['decision', isGeneral ? '执行办法' : '设计选择'],
     ['tradeoff', '代价与边界'],
     ['keep', '必须保留'],
     ['adapt', '允许替换'],
@@ -152,7 +182,7 @@ function bundle(input, output) {
     return [
       `## ${rule.id}`,
       '',
-      `- **范围** ${rule.scope === 'system' ? '跨页面规则' : '页面或场景规则'}`,
+      `- **范围** ${scopeLabels[rule.scope]}`,
       ...ruleFields,
       `- **验收** ${rule.assertion.trim()}`,
       `- **证据** ${evidence.join('、')}`,
@@ -161,17 +191,17 @@ function bundle(input, output) {
   const directory = resolve(output);
   const skill = [
     '---', `name: ${name}`, `description: ${JSON.stringify(description.trim())}`, '---', '',
-    `# ${name}`, '', scope.trim(), '',
-    '1. 读取 [设计规则](DESIGN.md)，根据目标任务选择适用条目。',
+    `# ${title.trim()}`, '', scope.trim(), '',
+    `1. 读取 [${documentTitle}](${documentName})，根据目标任务选择适用条目。`,
     '2. 先确认必须保留的关系，再将允许替换的元素映射到目标项目。',
-    '3. 按规则验收实际渲染和任务结果，记录通过、失败和未验项。',
+    isGeneral ? '3. 在代表任务中执行规则并核对实际产物，记录通过、失败和未验项。' : '3. 按规则验收实际渲染和任务结果，记录通过、失败和未验项。',
     '',
     ...(implementation.length ? ['## 实现文件', '', ...implementation.map(({ filename, usage }) => `- [${filename}](assets/${filename}) ${usage}`), ''] : []),
   ].join('\n');
-  const design = [`# ${name} 设计规则`, '', scope.trim(), '', ...rules.flatMap((rule) => [rule, ''])].join('\n');
+  const ruleDocument = [`# ${title.trim()} ${documentTitle}`, '', scope.trim(), '', ...rules.flatMap((rule) => [rule, ''])].join('\n');
   mkdirSync(directory);
   writeFileSync(join(directory, 'SKILL.md'), skill);
-  writeFileSync(join(directory, 'DESIGN.md'), design);
+  writeFileSync(join(directory, documentName), ruleDocument);
   if (implementation.length) {
     const assetsDirectory = join(directory, 'assets');
     mkdirSync(assetsDirectory);
@@ -279,12 +309,13 @@ function percentiles(values) {
 const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'collect' && args.length === 1) await collect(...args);
+  else if (command === 'collect-repo' && args.length >= 2) collectRepo(args[0], args.slice(1));
   else if (command === 'audit' && args.length === 1) print(validateEvidence(readJson(args[0])));
   else if (command === 'bundle' && args.length === 2) bundle(...args);
   else if (command === 'pair' && args.length === 4) pair(...args);
   else if (command === 'tally' && args.length === 2) tally(...args);
   else if (command === 'measure' && args.length === 1) measure(...args);
-  else throw new Error('Usage: distill.mjs collect <source-dir> | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | measure <runs.json>');
+  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | measure <runs.json>');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

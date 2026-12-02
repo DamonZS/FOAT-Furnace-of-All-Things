@@ -1,46 +1,75 @@
-# Jianmu UI · 后台 UI 设计与设计系统蒸馏 Skill
+# 建木 · 蒸馏熔炉与设计产出
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-面向 **Codex** 和 **Claude Code** 的 UI 设计 Agent Skill。用它设计后台管理系统、数据看板、监控大屏和 AI 工作台，也可以从截图、录屏、设计稿或网页提炼可复用的设计系统，导出 `DESIGN.md`、`SKILL.md` 和选定的实现资产。
+面向 **Codex** 和 **Claude Code** 的多领域蒸馏和设计工作流。从文档、教程、代码仓库、截图、录屏和设计稿提炼可追溯的知识、技术、操作流程和设计规则，再按目标制作 Skill、手册、模板、脚本、原型或设计成品。后台、数据看板、监控大屏和 AI 工作台提供首套内置设计语言。
 
-**English overview** · Jianmu UI is an open-source agent skill for **admin dashboard design**, **design system distillation**, and **screenshot-to-design analysis**. It turns UI references into evidence-backed layout, component, color, and interaction rules. It includes design tokens, a continuous theme engine, a browser layout sampler, and a Node.js CLI for evidence checks and design skill export.
+**English overview** · Jianmu (建木) is an open-source agent skill for evidence-backed **knowledge distillation**, **repository analysis**, and **design workflows**. It turns references into reusable rules, skills, playbooks, and implementation assets. Its built-in admin dashboard module includes design system distillation, screenshot-to-design analysis, CSS design tokens, and the Jianmu environmental theme engine.
 
 ## 安装
 
-将仓库克隆到工具的全局 skills 目录。仓库根目录包含 `SKILL.md`，安装时保留 `references/`、`design/`、`assets/` 和 `scripts/`。
+用 Git 将仓库克隆到 Codex 或 Claude Code 的全局技能目录。安装目录名为 `jianmu`，与 Skill 调用名一致。仓库包含运行所需的规则、案例、资产与脚本。
 
 ```powershell
 # Codex · Windows PowerShell
 $skillHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$skillDir = Join-Path $skillHome 'skills/jianmu-ui'
+$skillDir = Join-Path $skillHome 'skills/jianmu'
 git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git $skillDir
 ```
 
 ```bash
 # Codex · macOS / Linux
-git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git "${CODEX_HOME:-$HOME/.codex}/skills/jianmu-ui"
+git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git "${CODEX_HOME:-$HOME/.codex}/skills/jianmu"
 
 # Claude Code · macOS / Linux
-git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git "$HOME/.claude/skills/jianmu-ui"
+git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git "$HOME/.claude/skills/jianmu"
 ```
 
-在新的会话中调用 `jianmu-ui`。后续可在已克隆的安装目录运行 `git pull --ff-only`。使用蒸馏脚本需要 **Node.js 22**，浏览器采样可在 DevTools 中执行。
+在新的会话中调用 `jianmu`。通过 Git 克隆安装后，在 `jianmu` 安装目录运行 `git pull --ff-only` 即可更新。若使用过旧的 `jianmu-ui` 目录，或者当前版本是手动复制的，先将旧目录移到技能目录之外备份，再按上面的命令安装。
+
+蒸馏命令需要 **Node.js 22 或更高版本**。仓库取证还需要 Git，布局采样在浏览器 DevTools 中执行。
 
 ## 快速开始
 
-**设计或改版**
+**建木蒸馏**
 
 ```text
-用 jianmu-ui 设计一个订单管理后台。核心任务是筛选待发货订单并打开详情。
+用建木（jianmu）蒸馏这个仓库的工作流。沿源码核对实现，把可复用步骤、适用条件、反例和测试写成 Skill。
+```
+
+```sh
+node scripts/distill.mjs collect-repo . README.md scripts
+```
+
+`collect-repo` 从目标仓库的 `HEAD` 提交登记路径与 Git blob ID。确认来源后，在清单草稿中填写证据、规则和 `distillation` 元数据。
+
+也可以直接用仓库里的技能评测案例试跑校验和导出。
+
+```sh
+node scripts/distill.mjs audit design/skill-evaluation-evidence.json
+node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./jianmu-skill-evaluation
+```
+
+通用 `bundle` 导出 `SKILL.md`、`RULES.md` 和选定的实现资源。 [通用工作流](references/general-workflow.md) · [蒸馏与产出配方](references/furnace-recipes.md)
+
+**建木产出**
+
+```text
+用建木（jianmu）把这份规则做成操作手册和执行脚本。用一组真实输入跑通，再附上验证记录。
+```
+
+**建木设计**
+
+```text
+用建木（jianmu）设计一个订单管理后台。核心任务是筛选待发货订单并打开详情。
 ```
 
 读取目标项目的设计说明与令牌，确认主任务、布局、密度和首屏阅读顺序，再落地组件、状态、资产与动效。最后在目标项目中验证渲染和核心操作。 [设计交付流程](references/design-delivery.md)
 
-**蒸馏设计语言**
+**建木设计语言蒸馏**
 
 ```text
-用 jianmu-ui 蒸馏这组 UI 截图。提炼可迁移的布局、组件、主题和验收规则，生成独立 Skill。
+用建木（jianmu）蒸馏这组 UI 截图。提炼可迁移的布局、组件、主题和验收规则，生成独立 Skill。
 ```
 
 按素材建立证据，划分开发集与留出集，记录适用条件、设计取舍和可替换项，再进行原素材核对与跨场景验证。 [完整蒸馏流程](design/distillation-workflow.md)
@@ -52,7 +81,7 @@ node scripts/distill.mjs audit design/backend-ui-evidence.json
 node scripts/distill.mjs bundle design/backend-ui-evidence.json ./jianmu-backend-ui-export
 ```
 
-自己的素材可用 `collect` 建立清单。`audit` 检查证据引用和留出组，`bundle` 导出规则与资产，`pair` 和 `tally` 支持匿名对照，`measure` 汇总配对量测。 [命令与数据格式](references/distillation-toolkit.md)
+自己的图片和视频可用 `collect` 建立清单。`audit` 检查证据引用和留出组，`bundle` 导出规则与资产，`pair` 和 `tally` 支持匿名对照，`measure` 汇总配对量测。 [命令与数据格式](references/distillation-toolkit.md)
 
 ## 内置设计语言
 
@@ -64,13 +93,14 @@ node scripts/distill.mjs bundle design/backend-ui-evidence.json ./jianmu-backend
 
 内置证据对照了 **71 张参考图**，包括 67 张后台与大屏素材、4 张 Lumen 状态帧。**11 条设计规则**覆盖任务布局、指标对比、空间定位、材质和连续主题。每条规则都记录适用条件、可替换项、证据位置和验收方式。 [设计规则包](design/jianmu-backend-ui/SKILL.md) · [逐图证据](design/backend-ui-evidence.json) · [留出核对](design/backend-ui-review.md#留出核对)
 
-Lumen 由时间状态驱动背景和强调色，文字色按当前背景求解。基础色与组件令牌可映射到宿主设计系统。 [连续主题实现与验收](references/lumen-theme.md) · [CSS 设计令牌](assets/tokens.css)
+建木环境主题由时间状态驱动背景和强调色，文字色按当前背景求解。基础色与组件令牌可映射到宿主设计系统。 [连续主题实现与验收](references/lumen-theme.md) · [建木 CSS 设计令牌](assets/tokens.css)
 
 ## 文件导航
 
 | 需要什么 | 文件 |
 |---|---|
 | Skill 入口与任务分流 | [SKILL.md](SKILL.md) |
+| 多领域蒸馏、可复用产物与验证 | [通用工作流](references/general-workflow.md) · [实操配方](references/furnace-recipes.md) · [技能评测案例](design/skill-evaluation-evidence.json) |
 | 设计访谈、布局、组件和图表 | [访谈](references/interview.md) · [页面骨架](references/skeleton.md) · [组件](references/components.md) · [图表](references/charts.md) |
 | 日常设计交付与验收 | [设计交付](references/design-delivery.md) · [验收清单](references/checklist.md) |
 | 设计语言蒸馏与浏览器取证 | [蒸馏流程](design/distillation-workflow.md) · [蒸馏工具](references/distillation-toolkit.md) · [布局采样脚本](scripts/capture-layout.js) |
@@ -78,7 +108,7 @@ Lumen 由时间状态驱动背景和强调色，文字色按当前背景求解�
 
 ## 验证范围
 
-内置案例通过了证据清单检查、独立 Skill 打包和留出图的静态布局核对。跨项目交付时，按实际视口和数据状态验证核心操作、文本可读性与动效。当前规则以桌面后台为主，移动端与实时 3D 的验收范围需按项目确定。 [验证结果与复现命令](design/backend-ui-review.md)
+通用案例已从固定提交核对仓库证据，并导出带执行脚本的 Skill。后台案例通过证据审查、独立打包和留出图的静态布局核对。跨项目交付时，按目标产物验证实际效果。 [通用案例清单](design/skill-evaluation-evidence.json) · [后台案例复现记录](design/backend-ui-review.md)
 
 ## 许可证
 

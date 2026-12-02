@@ -1,0 +1,23 @@
+{
+  "distillation": {
+    "name": "jianmu-skill-evaluation",
+    "title": "建木技能评测",
+    "description": "为 Agent Skill 的版本改动组织同题对照、匿名评审和留出复验。适用于验证规则或提示词调整带来的实际效果。",
+    "scope": "在相同任务和执行条件下，比较既有 Skill 与候选版本的实际产物，记录必查项、开发集与留出集结果。",
+    "assets": [
+      { "path": "../scripts/distill.mjs", "usage": "使用 Node.js 22 运行。pair 对产物生成匿名评审目录，tally 汇总裁决与必查项。" }
+    ]
+  },
+  "samples": [
+    { "id": "eval-protocol", "source": "https://github.com/alchaincyf/darwin-skill/blob/5a8e633a20ea5bb2bf8b9c697c6da04ad85740ba/references/eval-protocol.md", "group": "skill-evaluation-protocol", "split": "dev" },
+    { "id": "local-toolkit", "source": "references/distillation-toolkit.md", "group": "local-evaluation-implementation", "split": "dev" },
+    { "id": "held-out-onboarding", "source": "留出任务：为首次使用文件归档 Skill 的用户生成操作交付，题面和验收定义在运行前冻结。", "group": "held-out-file-onboarding", "split": "holdout" }
+  ],
+  "observations": [
+    { "id": "blind-review", "sample": "eval-protocol", "status": "observed", "location": "评委 prompt 与投票格式；六个会把结论测反的陷阱", "finding": "对照产物用 A/B 随机排序，评审依照题面核对实际结果。评审材料清理可能泄露分组的线索。" },
+    { "id": "retention-gate", "sample": "local-toolkit", "status": "observed", "location": "对照和性能验证", "finding": "pair 分发评审目录，tally 分开读取开发集和留出集，关键检查失败触发回滚建议。" }
+  ],
+  "rules": [
+    { "id": "compare-artifacts", "scope": "page", "evidence": ["blind-review", "retention-gate"], "appliesWhen": "需要判断一个 Skill 的说明、格式或工作流改动是否改善实际任务产物。", "decision": "冻结同一题面的输入、执行条件与必查项。将基线与候选的产物匿名交给评审，用独立留出任务核对能否迁移。", "tradeoff": "双臂执行增加耗时。优先在会影响交付或容易回退的任务上使用。", "keep": "共同输入与预算、版本映射隔离、可观察的必查项和留出样本。", "adapt": "任务类型、产物格式、评审人数和通过口径。", "assertion": "记录每题的产物、盲评裁决与必查项。先判断开发集，再根据留出结果和关键回退决定保留、调整或撤回。" }
+  ]
+}
