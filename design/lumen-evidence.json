@@ -1,0 +1,50 @@
+{
+  "design": {
+    "name": "jianmu-lumen-workspace",
+    "description": "在环境驱动的工作台应用 Lumen 构图、主题联动与可读性规则。",
+    "scope": "适用于有环境展示与读数交互的桌面工作台。规则基于 Lumen 单场景，跨站迁移待验。",
+    "assets": [
+      { "path": "../assets/lumen.js", "usage": "主题引擎。使用 createThemeEngine 建立状态，使用 bindSkyOrb 按需绑定手柄。业务数据从宿主项目读取。" },
+      { "path": "../assets/lumen.css", "usage": "配套天空窗与环境区域样式。根据目标项目的组件结构和令牌选用。" }
+    ]
+  },
+  "sourceRoot": "E:/kuake/后台UI设计",
+  "samples": [
+    { "id": "midnight", "group": "lumen", "split": "dev", "source": "后台UI 设计/ed260e1ef3b8cd9d11606074e89159c8.png", "imagePixels": { "width": 2556, "height": 1179 } },
+    { "id": "golden", "group": "lumen", "split": "dev", "source": "后台UI 设计/ee1f715651028c49be442ebc15537c03.png", "imagePixels": { "width": 2556, "height": 1179 } },
+    { "id": "noon", "group": "lumen", "split": "dev", "source": "后台UI 设计/58afe7b6a3c6d681fa29e380075638f0.png", "imagePixels": { "width": 2556, "height": 1179 } },
+    { "id": "transition", "group": "lumen", "split": "dev", "source": "后台UI 设计/3d12708b4cec2a1a4d4ef85092a460ca.png", "imagePixels": { "width": 2556, "height": 1179 } },
+    { "id": "lumen-engine", "group": "lumen", "split": "dev", "source": "assets/lumen.js" }
+  ],
+  "observations": [
+    { "id": "night-layout", "sample": "midnight", "location": "00:43 天空窗与下方工作台", "status": "observed", "finding": "星空与月亮位于上方。顶栏、四张指标卡、左图表和右活动区保持位置层级。选中导航和图表使用紫蓝强调。" },
+    { "id": "day-layout", "sample": "noon", "location": "12:00 天空窗、顶栏与图表", "status": "observed", "finding": "场景变为蓝天与日照。工作台表面变浅，标题和读数采用深字，导航和图表共同转为暖色强调。" },
+    { "id": "dawn-overlay", "sample": "golden", "location": "07:01 天空窗和面板上半部", "status": "observed", "finding": "窗下标注 Golden hour，面板顶栏仍显示 Night。高亮暖色覆盖面板读数区域。" },
+    { "id": "transition-overlay", "sample": "transition", "location": "00:53 天空窗下方、顶栏与指标卡", "status": "observed", "finding": "窗下仍标注 Midnight，浅色面板标注 Day，发光线和粒子从窗内延伸到读数区域。静帧的变化方向和触发条件待补证。" },
+    { "id": "single-state-engine", "sample": "lumen-engine", "location": "createThemeEngine、ambient、inkFor", "status": "observed", "finding": "现有项目的实现由时间状态更新主题变量并独立计算文字颜色。环境指标可随时间变化。" }
+  ],
+  "rules": [
+    {
+      "id": "lumen-layout",
+      "scope": "page",
+      "evidence": ["night-layout", "day-layout"],
+      "appliesWhen": "页面同时承载环境展示和工作读数。",
+      "decision": "将环境放在独立的视觉区，按导航、指标和明细组织工作区。切换环境时成组更新表面、强调色和图表色。",
+      "tradeoff": "强调色跟随主题会缩小图表色的选择空间，告警和数据系列仍需保持各自的语义。",
+      "keep": "环境变化时，主要导航、读数与明细的阅读顺序保持稳定。",
+      "adapt": "品牌颜色、背景素材、业务标签和指标内容。",
+      "assertion": "至少检查夜间与正午，关键区域顺序一致，导航与图表使用同一场景的配色。"
+    },
+    {
+      "id": "lumen-readability",
+      "scope": "page",
+      "evidence": ["night-layout", "dawn-overlay", "transition-overlay", "single-state-engine"],
+      "appliesWhen": "连续主题调整会影响图表与文字的承载面。",
+      "decision": "让背景与强调色按时间状态变化，文字按当前承载面求解。强光与密集粒子优先收在环境层。",
+      "tradeoff": "收敛装饰会减弱光跨层的表现。07:01 与 00:53 的截图提供了检查读数遮挡的反例。",
+      "keep": "正文与数字在关键帧和中间态保持可读。环境值与业务事实由各自的数据来源更新。",
+      "adapt": "主题锚点、粒子样式和可替换场景，但需要重新校验表面对比度。",
+      "assertion": "在关键帧与过渡区检查正文对比度至少 4.5:1，图表含义与可见状态一致，光效不盖住主要读数。"
+    }
+  ]
+}
