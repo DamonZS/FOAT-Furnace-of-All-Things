@@ -1,6 +1,6 @@
 # 开源项目方法来源
 
-这里保留调研证据及技术出处。现行流程入口见 [建木蒸馏工具](distillation-toolkit.md) 和 [建木后台设计交付](design-delivery.md)。 [逐仓来源与覆盖](../design/alchaincyf-inventory.md)
+这里保留调研证据及技术出处。现行流程入口见 [FOAT 蒸馏工具](distillation-toolkit.md) 和 [建木后台设计交付](design-delivery.md)。 [逐仓来源与覆盖](../design/alchaincyf-inventory.md)
 
 ## 提炼有区分度的规则
 
@@ -26,7 +26,7 @@
 
 ## 命令与数据格式
 
-从项目根目录运行。所有 JSON 由执行者按实际证据填写，脚本输出结果可与规则和截图一起归档。上游的实验隔离、匿名比较和保留判定已按建木的开发样本及留出样本重写。 [达尔文评测协议](https://github.com/alchaincyf/darwin-skill/blob/master/references/eval-protocol.md) · [达尔文实现](https://github.com/alchaincyf/darwin-skill/blob/master/scripts/darwin.py) · [本项目实现](../scripts/distill.mjs)
+从项目根目录运行。所有 JSON 由执行者按实际证据填写，脚本输出结果可与规则和截图一起归档。上游的实验隔离、匿名比较和保留判定已按 FOAT 的开发样本及留出样本重写。 [达尔文评测协议](https://github.com/alchaincyf/darwin-skill/blob/master/references/eval-protocol.md) · [达尔文实现](https://github.com/alchaincyf/darwin-skill/blob/master/scripts/darwin.py) · [本项目实现](../scripts/distill.mjs)
 
 ```sh
 node scripts/distill.mjs audit evidence.json

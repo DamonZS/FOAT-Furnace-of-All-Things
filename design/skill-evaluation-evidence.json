@@ -1,7 +1,7 @@
 {
   "distillation": {
-    "name": "jianmu-skill-evaluation",
-    "title": "建木技能评测",
+    "name": "foat-skill-evaluation",
+    "title": "FOAT 技能评测",
     "description": "为 Agent Skill 的版本改动组织同题对照、匿名评审和留出复验。适用于验证规则或提示词调整带来的实际效果。",
     "scope": "在相同任务和执行条件下，比较既有 Skill 与候选版本的实际产物，记录必查项、开发集与留出集结果。",
     "assets": [

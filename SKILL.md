@@ -1,19 +1,19 @@
 ---
-name: jianmu
+name: foat
 description: 从文档、教程、代码仓库、截图和录屏蒸馏可追溯的技术、方法与设计语言，交付 Skill、手册或设计方案。用于网站与后台设计、界面去模板化、设计评审，以及保留原意的文案审查和修订。
 ---
 
 # FOAT · 万物熔炉
 
-Furnace of All Things 提供多领域蒸馏、可复用产物制作和设计交付，主 Skill 调用名为 `jianmu`。
+Furnace of All Things 提供多领域蒸馏、可复用产物制作和设计交付，主 Skill 调用名为 `foat`，内置前端设计能力名为「建木」。
 
 ## 选择入口
 
 从 [FOAT 能力目录](references/capability-catalog.md) 查找能力。开始蒸馏、设计或制作前，按 [能力选择](references/general-workflow.md#能力选择) 展开本次相关能力并让用户多选。用户已选定的能力直接记录。
 
-- **建木蒸馏**从文档、教程、代码仓库和视觉参考提炼可复用的知识、技术、流程或设计规则。先读 [通用工作流](references/general-workflow.md)，根据交付物选择取证和验证方式。涉及工程源码时，按 [工程与数据](references/furnace-recipes.md#工程与数据) 提炼业务流程、支撑代码与可复用构件。视觉与界面资料另外读 [建木 UI 蒸馏](design/distillation-workflow.md)。
-- **建木产出**根据需求或已蒸馏规则制作 Skill、手册、模板、脚本或其他成品。用 [通用工作流](references/general-workflow.md) 确定使用场景、交付文件和验收条件。审读、局部改稿、全文改写和作者语气适配使用 [文案与长文编辑](references/editorial-revision.md)。
-- **建木设计**根据需求交付设计方案、原型或视觉成品。按需提供整体优化方向供用户选择，再将确认的目标对应到页面元素和交互，逐组展示能力供多选。 [UI 整体优化方向](references/general-workflow.md#ui-整体优化方向) · [UI 需求与元素匹配](references/general-workflow.md#ui-需求与元素匹配) · [网站设计](references/web-art-direction.md) · [视觉构图与动效](references/web-visual-composition.md) · [网站验收](references/web-review.md) · [后台设计交付](references/design-delivery.md)
+- **FOAT 蒸馏**从文档、教程、代码仓库和视觉参考提炼可复用的知识、技术、流程或设计规则。先读 [通用工作流](references/general-workflow.md)，根据交付物选择取证和验证方式。涉及工程源码时，按 [工程与数据](references/furnace-recipes.md#工程与数据) 提炼业务流程、支撑代码与可复用构件。视觉与界面资料另外读 [建木 UI 蒸馏](design/distillation-workflow.md)。
+- **FOAT 产出**根据需求或已蒸馏规则制作 Skill、手册、模板、脚本或其他成品。用 [通用工作流](references/general-workflow.md) 确定使用场景、交付文件和验收条件。审读、局部改稿、全文改写和作者语气适配使用 [文案与长文编辑](references/editorial-revision.md)。
+- **建木前端设计**根据需求交付设计方案、原型或视觉成品。按需提供整体优化方向供用户选择，再将确认的目标对应到页面元素和交互，逐组展示能力供多选。 [UI 整体优化方向](references/general-workflow.md#ui-整体优化方向) · [UI 需求与元素匹配](references/general-workflow.md#ui-需求与元素匹配) · [网站设计](references/web-art-direction.md) · [视觉构图与动效](references/web-visual-composition.md) · [网站验收](references/web-review.md) · [后台设计交付](references/design-delivery.md)
 
 既有界面的评审、修整与去模板化使用同一份 [界面改版指南](references/design-refinement.md)，按用户任务判断改动幅度并复测。
 
@@ -90,7 +90,7 @@ Furnace of All Things 提供多领域蒸馏、可复用产物制作和设计交�
 | 文件 | 什么时候读 |
 |---|---|
 | `design/distillation-workflow.md` | 从素材提炼设计语言、打包和验证 |
-| `design/jianmu-backend-ui/DESIGN.md` | 从主任务选择布局、空间场景、数据组件与连续主题时 |
+| `design/foat-backend-ui/DESIGN.md` | 从主任务选择布局、空间场景、数据组件与连续主题时 |
 | `references/design-delivery.md` | 普通设计与改版：素材和方向、状态证据、资产场景动效、本地验收及规则包发布 |
 | `references/distillation-toolkit.md` | 需要本地脚本辅助布局采样、证据检查、性能汇总或同题比较时；按任务选用 |
 | `references/interview.md` | 使用建木后台设计模块的第一步 |

@@ -29,7 +29,7 @@
 ### 后台、看板与工作台设计
 <!-- capability design-dashboard dashboard page layout -->
 
-按任务选择页面骨架、信息密度、组件和数据展示方式，并用真实操作状态验收。 [后台设计交付](design-delivery.md) · [建木后台设计规则包](../design/jianmu-backend-ui/SKILL.md)
+按任务选择页面骨架、信息密度、组件和数据展示方式，并用真实操作状态验收。 [后台设计交付](design-delivery.md) · [建木后台设计规则包](../design/foat-backend-ui/SKILL.md)
 
 ### 既有界面改版
 <!-- capability refine-ui website,dashboard,app -->

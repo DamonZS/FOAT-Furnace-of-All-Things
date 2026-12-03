@@ -1,5 +1,5 @@
 ---
-name: jianmu-backend-ui
+name: foat-backend-ui
 description: "为后台管理、AI 工作台、数据门户与空间监控界面选择可复用的布局、组件、材质与主题规则。"
 ---
 

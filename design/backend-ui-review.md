@@ -12,7 +12,7 @@
 | 主对象与空间监控 | 车辆、设备、场馆与地图解释空间关系。以模型或地图定位对象，把持续阅读的数值安排在稳定的数据面板里。 | 2790 与 2803 是浅色场景。2791 与 2800 是深色场景。2793 用分区仪表即可形成首读点。 |
 | 材质与连续主题 | 按背景亮度选择读数承载面。主题变化时成组更新表面、强调色与图表配色，保持内容阅读顺序。 | Lumen 的 07:01 与 00:53 帧可见光效进入读数区及标签不同步。触发、变化方向和原站实现需补证。 |
 
-规则包含适用条件、代价、必须保持的关系、可替换项和验收断言。包内提供建木 CSS 设计令牌和建木环境主题代码。截图使用相对位置判断结构。CSS 尺寸、字体、真实透明度、断点、时间曲线和业务行为仍需在原站或目标项目采集。 [生成的设计规则](jianmu-backend-ui/DESIGN.md)
+规则包含适用条件、代价、必须保持的关系、可替换项和验收断言。包内提供建木 CSS 设计令牌和建木环境主题代码。截图使用相对位置判断结构。CSS 尺寸、字体、真实透明度、断点、时间曲线和业务行为仍需在原站或目标项目采集。 [生成的设计规则](foat-backend-ui/DESIGN.md)
 
 ## 留出核对
 
@@ -32,7 +32,7 @@
 
 ```powershell
 node scripts/distill.mjs audit design/backend-ui-evidence.json
-node scripts/distill.mjs bundle design/backend-ui-evidence.json design/jianmu-backend-ui
+node scripts/distill.mjs bundle design/backend-ui-evidence.json design/foat-backend-ui
 ```
 
-包内提供 `SKILL.md`、`DESIGN.md`、基础令牌和建木环境主题实现。更新时先修改证据与规则源，再执行导出。 [规则包入口](jianmu-backend-ui/SKILL.md)
+包内提供 `SKILL.md`、`DESIGN.md`、基础令牌和建木环境主题实现。更新时先修改证据与规则源，再执行导出。 [规则包入口](foat-backend-ui/SKILL.md)

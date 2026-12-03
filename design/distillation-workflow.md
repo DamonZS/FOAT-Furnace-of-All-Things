@@ -1,8 +1,8 @@
 # 建木 UI 设计蒸馏流程
 
-从参考素材提取可复用的设计规则，让新站按自己的业务任务和内容组合页面，并保留用户确认的视觉、场景与交互特征。流程由本项目 `SKILL.md` 的建木蒸馏入口调用，建木后台设计和建木环境主题用作示例。
+从参考素材提取可复用的设计规则，让新站按自己的业务任务和内容组合页面，并保留用户确认的视觉、场景与交互特征。流程由本项目 `SKILL.md` 的 FOAT 蒸馏入口调用，建木后台设计和建木环境主题用作示例。
 
-使用建木工具完成素材采集、证据检查与规则包导出。视觉、资产、场景和交互的交付步骤按任务选用。 [蒸馏工具](../references/distillation-toolkit.md) · [设计交付](../references/design-delivery.md)
+使用 FOAT 工具完成素材采集、证据检查与规则包导出。视觉、资产、场景和交互的交付步骤按任务选用。 [蒸馏工具](../references/distillation-toolkit.md) · [设计交付](../references/design-delivery.md)
 
 蒸馏网站时，用网站设计手册记录主行动、页面类型、内容顺序、字体和版式。遇到动效、图解和多层视觉，再按对应手册定位素材、关键帧与降级画面。同一参考的文案、图像和浏览器记录可联为一组证据。 [网站设计](../references/web-art-direction.md) · [视觉构图与动效](../references/web-visual-composition.md) · [网站验收](../references/web-review.md)
 

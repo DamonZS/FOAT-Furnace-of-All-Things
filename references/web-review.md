@@ -22,7 +22,7 @@
 - 在相同环境下比较加载、滚动和操作。记录资源大小与请求、字体数量、首屏资源优先级、图片尺寸、布局位移及长任务。有持续动画或 WebGL 再检查工作负载、可见区暂停和静态保底。浏览器本地指标按本地测量报告。
 - 每一轮先复查受影响的视口与状态，交付前复测整条主路径。记录 `检查项、位置、预期、实际、状态、证据`，注明项目约定例外与原因。发现页面级溢出时定位宽出视口的内容或组件。
 - 在同一路由、数据、主题和操作状态下保存改版前后的 `review-web.js` 报告，运行 `node scripts/distill.mjs compare-web before.json after.json`。按检查项与目标统计已消失、仍存在和新增的数量。同名目标汇总计数，逐元素复测用报告与页面定位核对。命令校验视口、DPR 和减少动态效果设置，路由与业务状态由采集者对齐。
-- 有前后量测时，用 `measure` 汇总可比读数。要验证新设计规则是否有增益时，用 `pair` 和 `tally` 比较两版实际产物。 [建木蒸馏工具](distillation-toolkit.md)
+- 有前后量测时，用 `measure` 汇总可比读数。要验证新设计规则是否有增益时，用 `pair` 和 `tally` 比较两版实际产物。 [FOAT 蒸馏工具](distillation-toolkit.md)
 
 参考 [完成检查](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/references/gate.md)、[版式检查脚本](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/assets/layout/check.mjs)、[文案检查](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/scripts/copy-lint.mjs)、[性能检查](https://github.com/Leonxlnx/taste-skill/blob/952435f63acece7d2fcb4b4d3c1786c1c43603e0/skills/taste-skill/references/perf.md)。
 

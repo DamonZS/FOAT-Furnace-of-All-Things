@@ -28,33 +28,36 @@ node scripts/distill.mjs select-capabilities UI-48 UI-49 UI-51
 
 ## 安装
 
-用 Git 将仓库克隆到 Codex 或 Claude Code 的全局技能目录。FOAT 的 Skill 调用名和安装目录名都是 `jianmu`。仓库包含运行所需的规则、案例、资产与脚本。
+用 Git 将仓库克隆到 Codex 或 Claude Code 的全局技能目录。FOAT 的 Skill 调用名和安装目录名都是 `foat`，内置前端设计能力名为「建木」。仓库包含运行所需的规则、案例、资产与脚本。
 
 ```powershell
 # Codex · Windows PowerShell
 $skillHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-$skillDir = Join-Path $skillHome 'skills/jianmu'
+$skillDir = Join-Path $skillHome 'skills/foat'
 git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git $skillDir
+
+# Claude Code · Windows PowerShell
+git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git (Join-Path $HOME '.claude/skills/foat')
 ```
 
 ```bash
 # Codex · macOS / Linux
-git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git "${CODEX_HOME:-$HOME/.codex}/skills/jianmu"
+git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git "${CODEX_HOME:-$HOME/.codex}/skills/foat"
 
 # Claude Code · macOS / Linux
-git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git "$HOME/.claude/skills/jianmu"
+git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git "$HOME/.claude/skills/foat"
 ```
 
-在新的会话中调用 `jianmu`。通过 Git 克隆安装后，在 `jianmu` 安装目录运行 `git pull --ff-only` 即可更新。若使用过旧的 `jianmu-ui` 目录，或者当前版本是手动复制的，先将旧目录移到技能目录之外备份，再按上面的命令安装。
+如果本项目曾安装在 `jianmu` 或 `jianmu-ui` 目录，先将旧安装移到技能目录之外备份，再按上面的命令安装。新建会话后调用 `foat`。以后在 `foat` 安装目录运行 `git pull --ff-only` 即可更新。
 
 蒸馏命令需要 **Node.js 22 或更高版本**。仓库取证还需要 Git，布局采样在浏览器 DevTools 中执行。
 
 ## 快速开始
 
-**建木蒸馏**
+**FOAT 蒸馏**
 
 ```text
-用建木（jianmu）蒸馏这个仓库的工作流。沿源码核对实现，把可复用步骤、适用条件、反例和测试写成 Skill。
+用 foat 蒸馏这个仓库的工作流。沿源码核对实现，把可复用步骤、适用条件、反例和测试写成 Skill。
 ```
 
 ```sh
@@ -67,21 +70,21 @@ node scripts/distill.mjs collect-repo . README.md scripts
 
 ```sh
 node scripts/distill.mjs audit design/skill-evaluation-evidence.json
-node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./jianmu-skill-evaluation
+node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./foat-skill-evaluation
 ```
 
 通用 `bundle` 导出 `SKILL.md`、`RULES.md` 和选定的实现资源。 [通用工作流](references/general-workflow.md) · [蒸馏与产出配方](references/furnace-recipes.md)
 
-**建木产出**
+**FOAT 产出**
 
 ```text
-用建木（jianmu）把这份规则做成操作手册和执行脚本。用一组真实输入跑通，再附上验证记录。
+用 foat 把这份规则做成操作手册和执行脚本。用一组真实输入跑通，再附上验证记录。
 ```
 
-**建木设计**
+**建木前端设计**
 
 ```text
-用建木（jianmu）设计一个订单管理后台。核心任务是筛选待发货订单并打开详情。
+用 foat 的建木前端设计能力设计一个订单管理后台。核心任务是筛选待发货订单并打开详情。
 ```
 
 读取目标项目的设计说明与令牌，确认主任务、布局、密度和首屏阅读顺序，再落地组件、状态、资产与动效。最后在目标项目中验证渲染和核心操作。 [设计交付流程](references/design-delivery.md)
@@ -91,7 +94,7 @@ node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./jianmu-s
 **建木设计语言蒸馏**
 
 ```text
-用建木（jianmu）蒸馏这组 UI 截图。提炼可迁移的布局、组件、主题和验收规则，生成独立 Skill。
+用 foat 蒸馏这组 UI 截图。提炼可迁移的布局、组件、主题和验收规则，生成独立 Skill。
 ```
 
 按素材建立证据，划分开发集与留出集，记录适用条件、设计取舍和可替换项，再进行原素材核对与跨场景验证。 [完整蒸馏流程](design/distillation-workflow.md)
@@ -100,7 +103,7 @@ node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./jianmu-s
 
 ```sh
 node scripts/distill.mjs audit design/backend-ui-evidence.json
-node scripts/distill.mjs bundle design/backend-ui-evidence.json ./jianmu-backend-ui-export
+node scripts/distill.mjs bundle design/backend-ui-evidence.json ./foat-backend-ui
 ```
 
 自己的图片和视频可用 `collect` 建立清单。`audit` 检查证据引用和留出组，`bundle` 导出规则与资产，`pair` 和 `tally` 支持匿名对照，`measure` 汇总配对量测。 [命令与数据格式](references/distillation-toolkit.md)
@@ -122,7 +125,7 @@ node scripts/review-copy.mjs original.md revised.md
 | **B · 管理台** | 紧凑网格、稳定导航、筛选与结果同区 | ERP、审批、订单运营 |
 | **C · 监控大屏** | 主场景或主仪表搭配外围读数，明暗按环境选 | 产线、园区、机房 |
 
-内置证据对照了 **71 张参考图**，包括 67 张后台与大屏素材、4 张 Lumen 状态帧。**11 条设计规则**覆盖任务布局、指标对比、空间定位、材质和连续主题。每条规则都记录适用条件、可替换项、证据位置和验收方式。 [设计规则包](design/jianmu-backend-ui/SKILL.md) · [逐图证据](design/backend-ui-evidence.json) · [留出核对](design/backend-ui-review.md#留出核对)
+内置证据对照了 **71 张参考图**，包括 67 张后台与大屏素材、4 张 Lumen 状态帧。**11 条设计规则**覆盖任务布局、指标对比、空间定位、材质和连续主题。每条规则都记录适用条件、可替换项、证据位置和验收方式。 [设计规则包](design/foat-backend-ui/SKILL.md) · [逐图证据](design/backend-ui-evidence.json) · [留出核对](design/backend-ui-review.md#留出核对)
 
 建木环境主题由时间状态驱动背景和强调色，文字色按当前背景求解。基础色与组件令牌可映射到宿主设计系统。 [连续主题实现与验收](references/lumen-theme.md) · [建木 CSS 设计令牌](assets/tokens.css)
 

@@ -1,6 +1,6 @@
 {
   "design": {
-    "name": "jianmu-environment-theme",
+    "name": "foat-environment-theme",
     "title": "建木环境主题",
     "description": "在环境驱动的工作台应用建木环境主题的构图、联动与可读性规则。",
     "scope": "适用于有环境展示与读数交互的桌面工作台。规则基于 Lumen 单场景，跨站迁移待验。",
