@@ -279,6 +279,41 @@ function tally(keyFile, verdictsFile) {
   if (!keep) process.exitCode = 2;
 }
 
+function webFindings(report) {
+  const { viewport, reducedMotion, findings } = report;
+  requireValue(viewport && [viewport.width, viewport.height, viewport.dpr].every((value) => Number.isFinite(value) && value > 0)
+    && typeof reducedMotion === 'boolean' && Array.isArray(findings), 'expected a review-web report');
+  const counts = new Map();
+  for (const finding of findings) {
+    const { check, target } = finding ?? {};
+    requireValue(typeof check === 'string' && check.trim() && typeof target === 'string' && target.trim(), 'web finding needs a check and target');
+    const key = JSON.stringify([check, target]);
+    const count = (counts.get(key)?.count ?? 0) + 1;
+    counts.set(key, { check, target, count });
+  }
+  return counts;
+}
+
+function compareWeb(beforeFile, afterFile) {
+  const before = readJson(beforeFile);
+  const after = readJson(afterFile);
+  const baseline = webFindings(before);
+  const candidate = webFindings(after);
+  requireValue(['width', 'height', 'dpr'].every((field) => before.viewport[field] === after.viewport[field])
+    && before.reducedMotion === after.reducedMotion, 'web reports need matching viewport and motion settings');
+
+  const delta = { resolved: [], remaining: [], added: [] };
+  for (const key of new Set([...baseline.keys(), ...candidate.keys()])) {
+    const { check, target } = baseline.get(key) ?? candidate.get(key);
+    const previous = baseline.get(key)?.count ?? 0;
+    const current = candidate.get(key)?.count ?? 0;
+    if (previous > current) delta.resolved.push({ check, target, count: previous - current });
+    if (current > previous) delta.added.push({ check, target, count: current - previous });
+    if (previous && current) delta.remaining.push({ check, target, count: Math.min(previous, current) });
+  }
+  print({ viewport: after.viewport, reducedMotion: after.reducedMotion, ...delta });
+}
+
 function measure(file) {
   const { metric, unit, runs } = readJson(file);
   requireValue(typeof metric === 'string' && metric.trim() && typeof unit === 'string' && unit.trim(), 'measurement needs metric and unit');
@@ -314,8 +349,9 @@ try {
   else if (command === 'bundle' && args.length === 2) bundle(...args);
   else if (command === 'pair' && args.length === 4) pair(...args);
   else if (command === 'tally' && args.length === 2) tally(...args);
+  else if (command === 'compare-web' && args.length === 2) compareWeb(...args);
   else if (command === 'measure' && args.length === 1) measure(...args);
-  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | measure <runs.json>');
+  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | compare-web <before.json> <after.json> | measure <runs.json>');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

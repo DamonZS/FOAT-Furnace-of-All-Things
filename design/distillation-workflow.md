@@ -4,6 +4,10 @@
 
 使用建木工具完成素材采集、证据检查与规则包导出。视觉、资产、场景和交互的交付步骤按任务选用。 [蒸馏工具](../references/distillation-toolkit.md) · [设计交付](../references/design-delivery.md)
 
+蒸馏网站时，用网站设计手册记录主行动、页面类型、内容顺序、字体和版式。遇到动效、图解和多层视觉，再按对应手册定位素材、关键帧与降级画面。同一参考的文案、图像和浏览器记录可联为一组证据。 [网站设计](../references/web-art-direction.md) · [视觉构图与动效](../references/web-visual-composition.md) · [网站验收](../references/web-review.md)
+
+以改版前后为素材时，将每次修改关联到原问题与目标任务，记录操作结果。只有一组静态截图时，规则以该场景为范围。 [界面改版](../references/design-refinement.md)
+
 ## 1. 上游方法与采用方式
 
 | 来源 | 本方案采用的做法 | 证据边界 |

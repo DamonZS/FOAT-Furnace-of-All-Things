@@ -59,6 +59,8 @@ node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./skill-ev
 
 把 [采样表达式](../scripts/capture-layout.js) 粘贴进 DevTools，在末尾追加 `({ toolbar: '#filter-bar', results: '#results' })`。替换成目标页面唯一的选择器。每次对齐视口和界面状态，将输出与截图记入同一个采集 ID。`rect` 以 CSS 像素表示，坐标相对当前视口。`matches` 非 `1` 时换用唯一选择器。
 
+用正文或标题元素取样时，`textContrast` 记录实色 sRGB 前景和背景的初筛比值、字号对应阈值与结果。透明文字、半透明表面、渐变或图像等无法确定时返回 `null`，需要通过浏览器检查实际画面。伪元素和其他图层可能覆盖计算样式所示的颜色，遇到这些情况按实际显示复核。取证方法参考 [Impeccable 浏览器检查](https://github.com/pbakaus/impeccable/blob/33b3a1724d2b6af8bb89c3a26058d36129cb0583/crates/core/src/browser/element_checks.rs)。
+
 ## 对照和性能验证
 
 ```powershell

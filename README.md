@@ -1,28 +1,32 @@
-# 建木 · 蒸馏熔炉与设计产出
+# FOAT · 万物熔炉
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-面向 **Codex** 和 **Claude Code** 的多领域蒸馏和设计工作流。从文档、教程、代码仓库、截图、录屏和设计稿提炼可追溯的知识、技术、操作流程和设计规则，再按目标制作 Skill、手册、模板、脚本、原型或设计成品。后台、数据看板、监控大屏和 AI 工作台提供首套内置设计语言。
+**FOAT（Furnace of All Things）** 面向 **Codex** 和 **Claude Code**，提供多领域蒸馏和设计工作流。从文档、教程、代码仓库、截图、录屏和设计稿提炼可追溯的知识、技术、操作流程和设计规则，再按目标制作 Skill、手册、模板、脚本、原型或设计成品。后台、数据看板、监控大屏和 AI 工作台提供首套内置设计语言。
 
-**English overview** · Jianmu (建木) is an open-source agent skill for evidence-backed **knowledge distillation**, **repository analysis**, and **design workflows**. It turns references into reusable rules, skills, playbooks, and implementation assets. Its built-in admin dashboard module includes design system distillation, screenshot-to-design analysis, CSS design tokens, and the Jianmu environmental theme engine.
+**English overview** · FOAT is an open-source agent skill for evidence-backed **knowledge distillation**, **repository analysis**, and **design workflows**. It turns references into reusable rules, skills, playbooks, and implementation assets. Its built-in Jianmu admin dashboard module includes design system distillation, screenshot-to-design analysis, CSS design tokens, and an environmental theme engine.
+
+## 能力目录
+
+从取证与提炼、界面设计与实现、文案与长文编辑、产物制作与交付、验收与回归五个领域查找能力。每项能力注明适用任务和可用入口。新能力要用代表性输入产出符合要求的结果，验收通过后再归档。 [两级能力目录](references/capability-catalog.md) · [归档规则](references/general-workflow.md#能力归档)
 
 ## 安装
 
-用 Git 将仓库克隆到 Codex 或 Claude Code 的全局技能目录。安装目录名为 `jianmu`，与 Skill 调用名一致。仓库包含运行所需的规则、案例、资产与脚本。
+用 Git 将仓库克隆到 Codex 或 Claude Code 的全局技能目录。FOAT 的 Skill 调用名和安装目录名都是 `jianmu`。仓库包含运行所需的规则、案例、资产与脚本。
 
 ```powershell
 # Codex · Windows PowerShell
 $skillHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
 $skillDir = Join-Path $skillHome 'skills/jianmu'
-git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git $skillDir
+git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git $skillDir
 ```
 
 ```bash
 # Codex · macOS / Linux
-git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git "${CODEX_HOME:-$HOME/.codex}/skills/jianmu"
+git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git "${CODEX_HOME:-$HOME/.codex}/skills/jianmu"
 
 # Claude Code · macOS / Linux
-git clone --branch main --single-branch https://github.com/DamonZS/jianmu-ui.git "$HOME/.claude/skills/jianmu"
+git clone --branch main --single-branch https://github.com/DamonZS/FOAT-Furnace-of-All-Things.git "$HOME/.claude/skills/jianmu"
 ```
 
 在新的会话中调用 `jianmu`。通过 Git 克隆安装后，在 `jianmu` 安装目录运行 `git pull --ff-only` 即可更新。若使用过旧的 `jianmu-ui` 目录，或者当前版本是手动复制的，先将旧目录移到技能目录之外备份，再按上面的命令安装。
@@ -66,6 +70,8 @@ node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./jianmu-s
 
 读取目标项目的设计说明与令牌，确认主任务、布局、密度和首屏阅读顺序，再落地组件、状态、资产与动效。最后在目标项目中验证渲染和核心操作。 [设计交付流程](references/design-delivery.md)
 
+设计网站、落地页或产品介绍页时，先按页面类型确定观众、主行动和内容顺序。用参考素材决定版式、文案和主视觉，完成后实查各个视口、可访问性、核心操作和加载表现。 [建木网站设计](references/web-art-direction.md) · [视觉构图与动效](references/web-visual-composition.md) · [网站验收](references/web-review.md)
+
 **建木设计语言蒸馏**
 
 ```text
@@ -82,6 +88,15 @@ node scripts/distill.mjs bundle design/backend-ui-evidence.json ./jianmu-backend
 ```
 
 自己的图片和视频可用 `collect` 建立清单。`audit` 检查证据引用和留出组，`bundle` 导出规则与资产，`pair` 和 `tally` 支持匿名对照，`measure` 汇总配对量测。 [命令与数据格式](references/distillation-toolkit.md)
+
+**改版与文案复查**
+
+用浏览器检查脚本在同一视口和页面状态下采集改版前后的报告，分别保存为 `before.json` 和 `after.json`。文案检查可直接读取 UTF-8 原稿和修订稿。 [网站验收](references/web-review.md) · [文案保真](references/editorial-revision.md#保真验收)
+
+```sh
+node scripts/distill.mjs compare-web before.json after.json
+node scripts/review-copy.mjs original.md revised.md
+```
 
 ## 内置设计语言
 
@@ -103,6 +118,9 @@ node scripts/distill.mjs bundle design/backend-ui-evidence.json ./jianmu-backend
 | 多领域蒸馏、可复用产物与验证 | [通用工作流](references/general-workflow.md) · [实操配方](references/furnace-recipes.md) · [技能评测案例](design/skill-evaluation-evidence.json) |
 | 设计访谈、布局、组件和图表 | [访谈](references/interview.md) · [页面骨架](references/skeleton.md) · [组件](references/components.md) · [图表](references/charts.md) |
 | 日常设计交付与验收 | [设计交付](references/design-delivery.md) · [验收清单](references/checklist.md) |
+| 网站设计与浏览器走查 | [网站设计](references/web-art-direction.md) · [视觉构图与动效](references/web-visual-composition.md) · [检查表达式](scripts/review-web.js) |
+| 界面改版、评审与文案编辑 | [界面改版](references/design-refinement.md) · [网站验收](references/web-review.md) · [文案与长文编辑](references/editorial-revision.md) |
+| 改版复测与文案保真脚本 | `distill.mjs compare-web` 比较浏览器报告 · [文案差异](scripts/review-copy.mjs) 检查数值、链接和行内代码 |
 | 设计语言蒸馏与浏览器取证 | [蒸馏流程](design/distillation-workflow.md) · [蒸馏工具](references/distillation-toolkit.md) · [布局采样脚本](scripts/capture-layout.js) |
 | 开源证据与技术来源 | [技术来源](references/alchaincyf-methods.md) · [仓库调研目录](design/alchaincyf-inventory.md) |
 
@@ -113,3 +131,5 @@ node scripts/distill.mjs bundle design/backend-ui-evidence.json ./jianmu-backend
 ## 许可证
 
 [MIT](LICENSE) © 2026 DamonZS
+
+[界面改版指南](references/design-refinement.md) 中源自 Damir Sokolovsky 的 Unslop 的改编内容按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 提供。指南附有来源、版本和改编说明。

@@ -1,15 +1,21 @@
 ---
 name: jianmu
-description: 从文档、教程、代码仓库、截图和录屏蒸馏可追溯的知识、技术、方法与设计语言，交付 Skill、规则包、操作手册或设计方案。也用于按已验规则制作与验收设计和示例，内置后台、看板与 AI 工作台设计规则。
+description: 从文档、教程、代码仓库、截图和录屏蒸馏可追溯的技术、方法与设计语言，交付 Skill、手册或设计方案。用于网站与后台设计、界面去模板化、设计评审，以及保留原意的文案审查和修订。
 ---
 
-# 建木 · 多领域蒸馏与设计产出
+# FOAT · 万物熔炉
+
+Furnace of All Things 提供多领域蒸馏、可复用产物制作和设计交付，主 Skill 调用名为 `jianmu`。
 
 ## 选择入口
 
-- **建木蒸馏**从文档、教程、代码仓库和视觉参考提炼可复用的知识、技术、流程或设计规则。先读 [通用工作流](references/general-workflow.md)，根据交付物选择取证和验证方式。视觉与界面资料另外读 [建木 UI 蒸馏](design/distillation-workflow.md)。
-- **建木产出**根据需求或已蒸馏规则制作 Skill、手册、模板、脚本或其他成品。用 [通用工作流](references/general-workflow.md) 确定使用场景、交付文件和验收条件，再用目标工具制作并核对实际产物。
-- **建木设计**根据需求交付设计方案、原型或视觉成品。后台、看板、大屏和 AI 工作台使用下文的内置设计语言，按 [建木后台设计交付](references/design-delivery.md) 实施。涉及蒸馏和制作时，先确定可复用规则，再构建和验收。
+查找现有能力或归档已验收的新能力时，使用 [FOAT 能力目录](references/capability-catalog.md)。
+
+- **建木蒸馏**从文档、教程、代码仓库和视觉参考提炼可复用的知识、技术、流程或设计规则。先读 [通用工作流](references/general-workflow.md)，根据交付物选择取证和验证方式。涉及工程源码时，按 [工程与数据](references/furnace-recipes.md#工程与数据) 提炼业务流程、支撑代码与可复用构件。视觉与界面资料另外读 [建木 UI 蒸馏](design/distillation-workflow.md)。
+- **建木产出**根据需求或已蒸馏规则制作 Skill、手册、模板、脚本或其他成品。用 [通用工作流](references/general-workflow.md) 确定使用场景、交付文件和验收条件。审读、局部改稿、全文改写和作者语气适配使用 [文案与长文编辑](references/editorial-revision.md)。
+- **建木设计**根据需求交付设计方案、原型或视觉成品。网站和产品介绍页使用 [网站设计](references/web-art-direction.md)，按需读 [视觉构图与动效](references/web-visual-composition.md)，交付前走 [网站验收](references/web-review.md)。后台、看板、大屏和 AI 工作台采用下文的内置设计语言及 [后台设计交付](references/design-delivery.md)。涉及蒸馏和制作时，先确认可复用规则，再构建和验收。
+
+既有界面的评审、修整与去模板化使用同一份 [界面改版指南](references/design-refinement.md)，按用户任务判断改动幅度并复测。
 
 ## 内置后台 UI 模块
 
