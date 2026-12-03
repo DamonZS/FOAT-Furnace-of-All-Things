@@ -14,6 +14,11 @@
 
 沿真实入口追踪业务步骤、支撑代码和结果，按架构、接口、算法、函数与其他实际构件提炼可复用行为。 [工程与数据](furnace-recipes.md#工程与数据)
 
+### 思维与决策规则提炼
+<!-- capability distill-thinking distill,produce -->
+
+把有来源的判断、决策条件、反例和待补证据整理成可回查的决策手册。 [思维蒸馏](alchaincyf-capabilities.md#思维与决策规则提炼)
+
 ### 视觉与交互规则提炼
 <!-- capability distill-ui distill,website,dashboard,app -->
 
@@ -25,6 +30,11 @@
 <!-- capability design-website website page layout -->
 
 按用户的主要任务确定站型、页面顺序与主行动，结合品牌与实际素材落地。 [网站设计工作流](web-art-direction.md)
+
+### 设计方向实证比较
+<!-- capability compare-design-directions website,dashboard,app -->
+
+在同一简报、视口和状态下分别比较多个方向的布局与色板，将首读点、取舍、结构相似线索和待验项组成对照件。 [方向实证比较](alchaincyf-capabilities.md#设计方向实证比较)
 
 ### 后台、看板与工作台设计
 <!-- capability design-dashboard dashboard page layout -->
@@ -75,10 +85,32 @@
 
 根据交付目标制作手册、模板、脚本、组件、报告或视觉成品，用代表任务核对实际结果。 [执行与交付](general-workflow.md#执行与交付)
 
+### 报告指标表
+<!-- capability report-metrics produce,distill -->
+
+用 `report-table` 根据指标账本生成 Markdown 表。读数与单位、口径、样本数、来源和核对状态一同出表。 [用法与输入](distillation-toolkit.md#报告指标表)
+
 ### 规则包与 Skill 导出
 <!-- capability export-skill produce,distill,website,dashboard,app -->
 
 用 `bundle` 导出通用的 `SKILL.md` 与 `RULES.md`，或设计专用的 `SKILL.md` 与 `DESIGN.md`，按清单附带实现资产。 [导出命令](distillation-toolkit.md#采集与规则包)
+
+## 动效与视觉资产
+
+### 视频参考拆解
+<!-- capability analyze-motion-reference distill,produce,motion -->
+
+用灰度帧差扫描授权视频，输出带时间戳的切点候选和可回看的代表帧。 [视频参考拆解](alchaincyf-capabilities.md#视频参考拆解)
+
+### 逐镜动效编辑与导出
+<!-- capability export-motion produce,motion -->
+
+用场景与对象编号定位改动，导出可播放、拖动定位和离线查看的 HTML 动效。 [动效编辑与导出](alchaincyf-capabilities.md#逐镜动效编辑与导出)
+
+### 贴纸图鉴构建与审核
+<!-- capability publish-sticker-catalog produce,assets -->
+
+根据贴纸原件、辨识及风格参考、授权和版本映射，生成可审核的图鉴和本地发布包。 [贴纸图鉴](alchaincyf-capabilities.md#贴纸图鉴构建与审核)
 
 ## 验收与回归
 
@@ -96,3 +128,8 @@
 <!-- capability compare-results distill,produce,website,dashboard,app -->
 
 用 `pair` 准备匿名对照，用 `tally` 汇总裁决，按任务需要用 `measure` 汇总配对量测。 [对照和性能验证](distillation-toolkit.md#对照和性能验证)
+
+### 技能版本评测
+<!-- capability evaluate-skill distill,produce -->
+
+用同一组任务比较基线与候选 Skill 的实际产物，在 `pair` 匿名评审和 `tally` 汇总后检查留出结果与必查项。 [独立评测包](../design/foat-skill-evaluation/SKILL.md) · [输入格式](distillation-toolkit.md#对照和性能验证)

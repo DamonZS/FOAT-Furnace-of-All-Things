@@ -8,9 +8,9 @@
 
 ## 能力目录
 
-从取证与提炼、界面设计与实现、文案与长文编辑、产物制作与交付、验收与回归五个领域查找能力。每项能力注明适用任务和可用入口。新能力要用代表性输入产出符合要求的结果，验收通过后再归档。 [两级能力目录](references/capability-catalog.md) · [归档规则](references/general-workflow.md#能力归档)
+从两级目录查找取证、界面设计、文案编辑、产物交付、动效与视觉资产、验收等能力。每项能力注明适用任务和可用入口。新能力要用代表性输入产出符合要求的结果，验收通过后再归档。 [两级能力目录](references/capability-catalog.md) · [归档规则](references/general-workflow.md#能力归档)
 
-开启任务时，FOAT 会按组列出适用及条件适用的能力供多选。目录现有 104 项可选能力，其中 89 项为 UI 布局与交互动效配方。选中后可查看各项的实施与验收要求。 [能力选择](references/general-workflow.md#能力选择) · [布局与联动](references/ui-layout-patterns.md) · [交互动效](references/ui-motion-patterns.md)
+开启任务时，FOAT 会按组列出适用及条件适用的能力供多选。选中后可查看各项的实施与验收要求。 [能力选择](references/general-workflow.md#能力选择) · [布局与联动](references/ui-layout-patterns.md) · [交互动效](references/ui-motion-patterns.md)
 
 ```sh
 node scripts/distill.mjs capabilities website
@@ -25,6 +25,21 @@ UI 设计有多种合理取舍时，先比较整体优化方向。你可以选�
 node scripts/distill.mjs match-ui requirements.json
 node scripts/distill.mjs select-capabilities UI-48 UI-49 UI-51
 ```
+
+## 独立规则包
+
+| 包 | 用途 | 主 Skill 能力编号 |
+|---|---|---|
+| [foat-backend-ui](design/foat-backend-ui/SKILL.md) | 建木后台设计，包含布局、主题、设计令牌和运行资产 | `design-dashboard` |
+| [foat-skill-evaluation](design/foat-skill-evaluation/SKILL.md) | 技能版本匿名对照、留出复验和保留判定，参考 `alchaincyf/darwin-skill` | `evaluate-skill` |
+
+```sh
+node scripts/distill.mjs select-capabilities distill-code evaluate-skill report-metrics
+```
+
+本批按 GitHub 星数筛选 `alchaincyf` 的公开仓库，逐个记录源码证据、构件提炼、FOAT 接入及验证结果。 [入选仓库的蒸馏记录](design/alchaincyf-distillation.md)
+
+置顶六仓分别对应思维提炼、设计方向比较、视频参考拆解、Skill 评测、动效编辑导出及贴纸图鉴。 [专项能力与运行示例](references/alchaincyf-capabilities.md)
 
 ## 安装
 
@@ -66,7 +81,7 @@ node scripts/distill.mjs collect-repo . README.md scripts
 
 `collect-repo` 从目标仓库的 `HEAD` 提交登记路径与 Git blob ID。确认来源后，在清单草稿中填写证据、规则和 `distillation` 元数据。
 
-也可以直接用仓库里的技能评测案例试跑校验和导出。
+也可以直接用仓库里的技能评测案例试跑校验和导出。导出目录需为新路径。
 
 ```sh
 node scripts/distill.mjs audit design/skill-evaluation-evidence.json

@@ -7,6 +7,9 @@
 - 蒸馏流程维护开源项目的一手来源、采用方法、证据边界和验收标准。Lumen 以原始素材作视觉基准，浏览器拖动复测最后执行，用于验证现有引擎。
 - 用户指定 `E:\kuake\后台UI设计` 为本次蒸馏素材。逐图证据与规则源在 `design/backend-ui-evidence.json`，留出检查在 `design/backend-ui-review.md`，规则包由 `scripts/distill.mjs bundle` 生成。
 - 用户要求将 GitHub `alchaincyf` 的可复用方法融入 FOAT 的通用蒸馏与产出流程。逐仓记录在 `design/alchaincyf-inventory.md`，技术来源见 `references/alchaincyf-methods.md`，运行时配方见 `references/furnace-recipes.md`。
+- 账号级蒸馏先按任务设定的星数门槛筛选，再逐个处理入选仓库。每仓记录固定版本、实际查阅的文件、可提炼构件、FOAT 接入和验收。本次 `alchaincyf` 批次采用 500 星，见 [逐仓记录](design/alchaincyf-distillation.md)。
+- 外部能力的覆盖以 FOAT 的能力编号、可用入口和实际产物为准。在来源记录中标注现有实现、已验证的产出和仍待验证的能力。可独立使用且已跑通的规则包增加发布入口与生成命令。
+- 优先接入用户点名的 `nuwa-skill`、`huashu-design`、`huashu-art-motion`、`darwin-skill`、`huashu-motion` 和 `huashu-bird-sticker`。逐仓将实际保留的构件、能力编号及代表产物对应起来。
 - 建木前端设计使用 `references/design-delivery.md`，FOAT 蒸馏与规则包使用 `references/distillation-toolkit.md`，上游仓库资料用于追溯来源。
 - 用户要求将 `Leonxlnx/taste-skill` 的 UI 设计方法融入 FOAT。网站任务使用 `references/web-art-direction.md`、`references/web-visual-composition.md` 和 `references/web-review.md`，适用模块按页面主任务选择。
 - 外部方法按实际增益取舍。重叠做法合入 FOAT 相应流程，保留能改变任务判断、操作或验收结果的规则。来源、版本和授权随采用的内容记录。

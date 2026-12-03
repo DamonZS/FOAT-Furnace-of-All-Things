@@ -85,6 +85,23 @@ function collectRepo(input, paths) {
   print({ sourceRoot: root, revision, samples, observations: [], rules: [] });
 }
 
+function reportTable(input) {
+  const metrics = indexRows(readJson(input), 'metrics');
+  requireValue(metrics.size > 0, 'report-table needs at least one metric');
+  const rows = [...metrics.values()].map(({ id, label, value, unit, basis, source, sampleSize, verified }) => {
+    for (const [field, text] of Object.entries({ label, unit, basis, source })) {
+      requireValue(typeof text === 'string' && text.trim(), `${id} needs ${field}`);
+    }
+    requireValue(value === null || Number.isFinite(value), `${id} needs a numeric or null value`);
+    requireValue(sampleSize === null || (Number.isSafeInteger(sampleSize) && sampleSize >= 0), `${id} needs a non-negative or null sampleSize`);
+    requireValue(typeof verified === 'boolean' && (value !== null || !verified), `${id} has an invalid verified status`);
+    return [id, label, value ?? '未知', unit, basis, sampleSize ?? '未知', source, verified ? '已核对' : '待核对']
+      .map((cell) => String(cell).trim().replaceAll('|', '&#124;').replace(/\r\n|\r|\n/g, ' '))
+      .join(' | ');
+  });
+  console.log(['| 编号 | 指标 | 读数 | 单位 | 口径 | 样本数 | 来源 | 状态 |', '| --- | --- | --- | --- | --- | --- | --- | --- |', ...rows.map((row) => `| ${row} |`)].join('\n'));
+}
+
 function readImageDimensions(bytes) {
   if (bytes.length >= 24 && bytes.subarray(0, 8).equals(pngSignature) && bytes.toString('ascii', 12, 16) === 'IHDR') {
     return { format: 'png', width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
@@ -258,6 +275,7 @@ function tally(keyFile, verdictsFile) {
   requireValue(key.size === verdicts.size && key.size > 0, 'each case needs exactly one verdict');
   const scores = Object.fromEntries(splits.map((split) => [split, { wins: 0, losses: 0, ties: 0 }]));
   const gateFailures = [];
+  const caseResults = [];
   for (const [caseId, { id, split, requiredChecks, candidate }] of key) {
     requireValue(splits.includes(split) && ['A', 'B'].includes(candidate) && Array.isArray(requiredChecks) && requiredChecks.length > 0, `${id} has an invalid key`);
     const verdict = verdicts.get(caseId);
@@ -272,10 +290,11 @@ function tally(keyFile, verdictsFile) {
     requireValue(requiredChecks.every((name) => checked.has(name)), `${id} is missing a required check`);
     const result = verdict.winner === 'tie' ? 'ties' : verdict.winner === candidate ? 'wins' : 'losses';
     scores[split][result] += 1;
+    caseResults.push({ id, split, result: result === 'ties' ? 'tie' : result === 'wins' ? 'win' : 'loss' });
   }
   requireValue(splits.every((split) => Object.values(scores[split]).some(Boolean)), 'verdicts must include dev and holdout');
   const keep = scores.dev.wins > scores.dev.losses && scores.holdout.wins >= scores.holdout.losses && gateFailures.length === 0;
-  print({ decision: keep ? 'keep' : 'revert', scores, gateFailures });
+  print({ decision: keep ? 'keep' : 'revert', scores, gateFailures, cases: caseResults });
   if (!keep) process.exitCode = 2;
 }
 
@@ -435,6 +454,7 @@ const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'collect' && args.length === 1) await collect(...args);
   else if (command === 'collect-repo' && args.length >= 2) collectRepo(args[0], args.slice(1));
+  else if (command === 'report-table' && args.length === 1) reportTable(...args);
   else if (command === 'audit' && args.length === 1) print(validateEvidence(readJson(args[0])));
   else if (command === 'bundle' && args.length === 2) bundle(...args);
   else if (command === 'pair' && args.length === 4) pair(...args);
@@ -444,7 +464,7 @@ try {
   else if (command === 'capabilities') listCapabilities(args);
   else if (command === 'select-capabilities' && args.length > 0) selectCapabilities(args);
   else if (command === 'match-ui' && args.length === 1) matchUi(args[0]);
-  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | compare-web <before.json> <after.json> | measure <runs.json> | capabilities [task ...] | select-capabilities <id> [...] | match-ui <requirements.json>');
+  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | compare-web <before.json> <after.json> | measure <runs.json> | report-table <metrics.json> | capabilities [task ...] | select-capabilities <id> [...] | match-ui <requirements.json>');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

@@ -2,6 +2,26 @@
 
 这里保留调研证据及技术出处。现行流程入口见 [FOAT 蒸馏工具](distillation-toolkit.md) 和 [建木后台设计交付](design-delivery.md)。 [逐仓来源与覆盖](../design/alchaincyf-inventory.md)
 
+## 来源到产出的覆盖
+
+本批取 500 星及以上的 21 个仓库。各仓库的固定提交、具体构件和验收状态见 [入选记录](../design/alchaincyf-distillation.md)。
+
+| 本批接入的来源 | FOAT 能力编号 | 已验证产出 |
+| --- | --- | --- |
+| `nuwa-skill` | `distill-thinking` | 带触发条件、反例和可追溯证据附录的 Markdown 决策手册。 |
+| `huashu-design` | `compare-design-directions` | 两个订单界面方向的浏览器截图、布局与色板比较报告。 |
+| `huashu-art-motion` | `analyze-motion-reference` | 已知切点的短片帧差、候选和代表帧。 |
+| `darwin-skill` | `evaluate-skill` | 独立评测包，含匿名评审目录、逐题裁决汇总和保留或回滚建议。 |
+| `huashu-motion` | `export-motion` | 可定位修改的两分镜 JSON 工程及离线 HTML。 |
+| `huashu-bird-sticker` | `publish-sticker-catalog` | 贴纸图鉴、图片及带资产指纹的审核记录。 |
+| `huashu-report`、`x-mentor-skill` | `report-metrics` | 依据本地指标账本生成 Markdown 表，同表记录已测的零和待核对的未知读数。 |
+
+### 同题评测入口
+
+通过 `node scripts/distill.mjs select-capabilities evaluate-skill` 选择技能评测，或通过 `compare-results` 选择通用同题对照和性能验证。匿名目录由 `pair` 生成，执行者清除产物中的版本标记，协调者保管映射表。
+
+独立包用 `node scripts/distill.mjs bundle design/skill-evaluation-evidence.json <新目录>` 生成。使用包内 `pair` 和 `tally` 跑通了一项开发用例和一项留出用例，验证了匿名目录、保留与回滚分支。试跑使用固定演示输入，验收范围为命令行为。 [技能评测包](../design/foat-skill-evaluation/SKILL.md)
+
 ## 提炼有区分度的规则
 
 记录初始判断，采集后把发现分为推翻、加深、新增和纯证实。重点解释能改变设计选择的差异。把「界面简洁」展开为触发条件、可复查的实际动作、收益、代价与例外。举出支持和反对的实例。跨页面或跨任务观察到同一关系、可以预测新场景怎么做时，才提升为通用规则。只有原案例可用时，把它保留为案例卡。 [女娲提炼手册](https://github.com/alchaincyf/nuwa-skill/blob/main/references/extraction-framework.md) · [女娲验证手册](https://github.com/alchaincyf/nuwa-skill/blob/main/references/validation-playbook.md) · [电车站对照证据](https://github.com/alchaincyf/tramstop-skill/blob/master/references/evidence.md)

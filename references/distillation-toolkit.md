@@ -55,6 +55,22 @@ node scripts/distill.mjs bundle design/skill-evaluation-evidence.json ./skill-ev
 
 `status` 可填 `observed`、`measured`、`inferred`、`confirmed`、`unknown`。推荐在 `finding` 记录观察内容。样本 `group` 按真实场景归类，`split` 使用 `dev` 或 `holdout`。
 
+## 报告指标表
+
+```sh
+node scripts/distill.mjs report-table metrics.json
+```
+
+输入为指标数组，输出为 Markdown 表。`value` 与 `sampleSize` 未知时写 `null`，已测得的零写 `0`。`verified` 记录使用者是否已核对来源与口径。正文及图表可按同一指标编号引用账本。
+
+```json
+[
+  { "id": "returned", "label": "退货数", "value": 0, "unit": "单", "basis": "已结算订单，2026-11", "source": "orders.csv#status", "sampleSize": 20, "verified": true }
+]
+```
+
+数据先核对口径和样本，再决定正文及图表能采用哪些读数。指标账本方法参考 [huashu-report 的生产流水线](../design/alchaincyf-distillation.md#huashu-report)。
+
 ## 浏览器采样
 
 把 [采样表达式](../scripts/capture-layout.js) 粘贴进 DevTools，在末尾追加 `({ toolbar: '#filter-bar', results: '#results' })`。替换成目标页面唯一的选择器。每次对齐视口和界面状态，将输出与截图记入同一个采集 ID。`rect` 以 CSS 像素表示，坐标相对当前视口。`matches` 非 `1` 时换用唯一选择器。
@@ -70,5 +86,5 @@ node scripts/distill.mjs measure performance-runs.json
 ```
 
 - `pair` 至少需要一条 `dev` 和一条 `holdout`。每条任务写成 `{"id":"orders","split":"dev","requiredChecks":["筛选可更新结果"]}`。两组产物根目录各放同名案例子目录。评审拿到 `review/`，协调人保管 `key.json`。
-- `tally` 接收每个案例一条裁决，例如 `{"id":"orders","winner":"B","checks":[{"name":"筛选可更新结果","A":true,"B":true}]}`。开发集有净胜、留出集无净败且必查项无失败、可比检查无退步时给出保留建议。回滚建议返回退出码 `2`。
+- `tally` 接收每个案例一条裁决，例如 `{"id":"orders","winner":"B","checks":[{"name":"筛选可更新结果","A":true,"B":true}]}`。开发集有净胜、留出集无净败且必查项全通过、可比检查无退步时给出保留建议。回滚建议返回退出码 `2`。输出的 `cases` 可定位各题的胜负和集合。根据失败题及检查项修改下一轮候选，用相同冻结题重新产生对照材料并独立评审。
 - `measure` 读取同条件成对量测，如 `{"metric":"ready-time","unit":"ms","runs":[{"baseline":940,"candidate":817}]}`，报告前后各自及差值的 p50、p75、p95。性能结论附环境、可用终点和原始读数。

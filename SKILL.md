@@ -17,6 +17,12 @@ Furnace of All Things 提供多领域蒸馏、可复用产物制作和设计交�
 
 既有界面的评审、修整与去模板化使用同一份 [界面改版指南](references/design-refinement.md)，按用户任务判断改动幅度并复测。
 
+评估 Skill 版本改动时，可选择 `evaluate-skill`，从实际产物做匿名同题评审和留出复验。 [技能评测](design/foat-skill-evaluation/SKILL.md)
+
+制作含实测数据的报告时，可选择 `report-metrics`，从指标账本生成含口径和来源的表格。 [报告指标表](references/distillation-toolkit.md#报告指标表)
+
+遇到思维规则提炼、同题设计方向比较、视频取证、动效编辑或贴纸图鉴时，从 [专项能力及执行命令](references/alchaincyf-capabilities.md) 展开本次相关选项。
+
 ## 内置后台 UI 模块
 
 把"做一个后台界面"拆成**先问、再定、后建、最后验**四步，每一步都有可执行的判据，不靠感觉。

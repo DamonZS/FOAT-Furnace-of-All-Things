@@ -2,10 +2,10 @@
   "distillation": {
     "name": "foat-skill-evaluation",
     "title": "FOAT 技能评测",
-    "description": "为 Agent Skill 的版本改动组织同题对照、匿名评审和留出复验。适用于验证规则或提示词调整带来的实际效果。",
+    "description": "为 Agent Skill 的版本改动组织同题对照、匿名评审和留出复验，并用逐题结果定位下一轮改进。",
     "scope": "在相同任务和执行条件下，比较既有 Skill 与候选版本的实际产物，记录必查项、开发集与留出集结果。",
     "assets": [
-      { "path": "../scripts/distill.mjs", "usage": "使用 Node.js 22 运行。pair 对产物生成匿名评审目录，tally 汇总裁决与必查项。" }
+      { "path": "../scripts/distill.mjs", "usage": "需要 Node.js 22。`node assets/distill.mjs pair cases.json ./baseline ./candidate ./trial` 生成匿名评审目录。`node assets/distill.mjs tally ./trial/key.json verdicts.json` 汇总裁决与必查项。" }
     ]
   },
   "samples": [
@@ -18,6 +18,6 @@
     { "id": "retention-gate", "sample": "local-toolkit", "status": "observed", "location": "对照和性能验证", "finding": "pair 分发评审目录，tally 分开读取开发集和留出集，关键检查失败触发回滚建议。" }
   ],
   "rules": [
-    { "id": "compare-artifacts", "scope": "page", "evidence": ["blind-review", "retention-gate"], "appliesWhen": "需要判断一个 Skill 的说明、格式或工作流改动是否改善实际任务产物。", "decision": "冻结同一题面的输入、执行条件与必查项。将基线与候选的产物匿名交给评审，用独立留出任务核对能否迁移。", "tradeoff": "双臂执行增加耗时。优先在会影响交付或容易回退的任务上使用。", "keep": "共同输入与预算、版本映射隔离、可观察的必查项和留出样本。", "adapt": "任务类型、产物格式、评审人数和通过口径。", "assertion": "记录每题的产物、盲评裁决与必查项。先判断开发集，再根据留出结果和关键回退决定保留、调整或撤回。" }
+    { "id": "compare-artifacts", "scope": "page", "evidence": ["blind-review", "retention-gate"], "appliesWhen": "需要判断一个 Skill 的说明、格式或工作流改动是否改善实际任务产物。", "decision": "先冻结输入、模型、预算与必查项。`cases.json` 为任务数组，每项含 `id`、`split`（`dev` 或 `holdout`）及 `requiredChecks`（检查名称数组）。在 `baseline/<id>/` 和 `candidate/<id>/` 分别保存实际产物，清除可见版本标记。执行 `pair` 后将 `trial/review/` 交给评审，由协调者保管 `trial/key.json`。将每题裁决写入 `verdicts.json` 数组，每项含 `id`、`winner`（`A`、`B` 或 `tie`）和 `checks`（每项含 `name` 以及布尔值 `A`、`B`）。执行 `tally` 汇总。", "tradeoff": "双臂执行增加耗时。优先在会影响交付或容易回退的任务上使用。", "keep": "共同输入与预算、版本映射隔离、可观察的必查项和留出样本。", "adapt": "任务类型、产物格式、评审人数和检查口径。", "assertion": "核对各题的实际产物与冻结的必查项。开发集有净胜、留出集无净败、候选的必查项全通过且可比检查无回退时，脚本给出 `keep`。`revert` 返回退出码 2。" }
   ]
 }
