@@ -10,6 +10,22 @@
 
 从取证与提炼、界面设计与实现、文案与长文编辑、产物制作与交付、验收与回归五个领域查找能力。每项能力注明适用任务和可用入口。新能力要用代表性输入产出符合要求的结果，验收通过后再归档。 [两级能力目录](references/capability-catalog.md) · [归档规则](references/general-workflow.md#能力归档)
 
+开启任务时，FOAT 会按组列出适用及条件适用的能力供多选。目录现有 104 项可选能力，其中 89 项为 UI 布局与交互动效配方。选中后可查看各项的实施与验收要求。 [能力选择](references/general-workflow.md#能力选择) · [布局与联动](references/ui-layout-patterns.md) · [交互动效](references/ui-motion-patterns.md)
+
+```sh
+node scripts/distill.mjs capabilities website
+node scripts/distill.mjs select-capabilities design-website UI-02 UI-54 review-web
+```
+
+UI 设计有多种合理取舍时，先比较整体优化方向。你可以选定一个主方向，再搭配兼容的次方向。确认后，FOAT 将目标拆到页面区域、元素和交互，按组展示候选供多选。 [整体优化方向](references/general-workflow.md#ui-整体优化方向)
+
+例如，订单后台可以优先缩短处理路径、突出异常，或改善经营概览。选定方向后，把要优化的筛选栏、趋势图和详情区写入 `requirements.json`。匹配结果列出直接候选、需确认条件的候选和未覆盖的交互。 [需求清单示例](references/general-workflow.md#ui-需求与元素匹配)
+
+```sh
+node scripts/distill.mjs match-ui requirements.json
+node scripts/distill.mjs select-capabilities UI-48 UI-49 UI-51
+```
+
 ## 安装
 
 用 Git 将仓库克隆到 Codex 或 Claude Code 的全局技能目录。FOAT 的 Skill 调用名和安装目录名都是 `jianmu`。仓库包含运行所需的规则、案例、资产与脚本。

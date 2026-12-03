@@ -9,11 +9,11 @@ Furnace of All Things 提供多领域蒸馏、可复用产物制作和设计交�
 
 ## 选择入口
 
-查找现有能力或归档已验收的新能力时，使用 [FOAT 能力目录](references/capability-catalog.md)。
+从 [FOAT 能力目录](references/capability-catalog.md) 查找能力。开始蒸馏、设计或制作前，按 [能力选择](references/general-workflow.md#能力选择) 展开本次相关能力并让用户多选。用户已选定的能力直接记录。
 
 - **建木蒸馏**从文档、教程、代码仓库和视觉参考提炼可复用的知识、技术、流程或设计规则。先读 [通用工作流](references/general-workflow.md)，根据交付物选择取证和验证方式。涉及工程源码时，按 [工程与数据](references/furnace-recipes.md#工程与数据) 提炼业务流程、支撑代码与可复用构件。视觉与界面资料另外读 [建木 UI 蒸馏](design/distillation-workflow.md)。
 - **建木产出**根据需求或已蒸馏规则制作 Skill、手册、模板、脚本或其他成品。用 [通用工作流](references/general-workflow.md) 确定使用场景、交付文件和验收条件。审读、局部改稿、全文改写和作者语气适配使用 [文案与长文编辑](references/editorial-revision.md)。
-- **建木设计**根据需求交付设计方案、原型或视觉成品。网站和产品介绍页使用 [网站设计](references/web-art-direction.md)，按需读 [视觉构图与动效](references/web-visual-composition.md)，交付前走 [网站验收](references/web-review.md)。后台、看板、大屏和 AI 工作台采用下文的内置设计语言及 [后台设计交付](references/design-delivery.md)。涉及蒸馏和制作时，先确认可复用规则，再构建和验收。
+- **建木设计**根据需求交付设计方案、原型或视觉成品。按需提供整体优化方向供用户选择，再将确认的目标对应到页面元素和交互，逐组展示能力供多选。 [UI 整体优化方向](references/general-workflow.md#ui-整体优化方向) · [UI 需求与元素匹配](references/general-workflow.md#ui-需求与元素匹配) · [网站设计](references/web-art-direction.md) · [视觉构图与动效](references/web-visual-composition.md) · [网站验收](references/web-review.md) · [后台设计交付](references/design-delivery.md)
 
 既有界面的评审、修整与去模板化使用同一份 [界面改版指南](references/design-refinement.md)，按用户任务判断改动幅度并复测。
 

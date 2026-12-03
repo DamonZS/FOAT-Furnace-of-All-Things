@@ -341,6 +341,96 @@ function percentiles(values) {
   }));
 }
 
+function capabilityIndex() {
+  const references = new URL('../references/', import.meta.url);
+  const catalogFile = 'capability-catalog.md';
+  const catalog = readFileSync(new URL(catalogFile, references), 'utf8');
+  const capabilities = [];
+  const entryPattern = /^### (.+)\r?\n<!-- capability ([a-z0-9-]+) ([a-z,]+)(?: ([a-z,]+) ([a-z,]+))? -->\r?\n(?:\r?\n)*([^\r\n]+)/gm;
+  for (const group of catalog.split(/^## /m).slice(1)) {
+    const [category] = group.split(/\r?\n/, 1);
+    for (const [, name, id, tags, elements, interactions, guidance] of group.matchAll(entryPattern)) {
+      capabilities.push({
+        id, name, tasks: tags.split(','), category, guidance, reference: `references/${catalogFile}`,
+        ...(elements && { elements: elements.split(','), interactions: interactions.split(',') }),
+      });
+    }
+  }
+
+  for (const [, file] of catalog.matchAll(/^<!-- capability-table ([a-z0-9-]+\.md) -->$/gm)) {
+    const patterns = readFileSync(new URL(file, references), 'utf8');
+    let category;
+    for (const line of patterns.split(/\r?\n/)) {
+      const heading = /^## (.+)$/.exec(line);
+      if (heading) category = heading[1];
+      if (!/^\| UI-\d+ \|/.test(line)) continue;
+      const fields = line.split('|').slice(1, -1).map((field) => field.trim());
+      requireValue(fields.length === 7 && fields.every(Boolean), `invalid capability row in ${file}`);
+      const [id, name, tags, guidance, verification, elements, interactions] = fields;
+      capabilities.push({
+        id: id.toLowerCase(), name, tasks: tags.split(','), category, guidance, verification, reference: `references/${file}`,
+        elements: elements.split(','), interactions: interactions.split(','),
+      });
+    }
+  }
+  return indexRows(capabilities, 'capabilities');
+}
+
+function listCapabilities(tasks) {
+  const catalog = [...capabilityIndex().values()];
+  const knownTasks = new Set(catalog.flatMap((entry) => entry.tasks));
+  for (const task of tasks) requireValue(knownTasks.has(task), `unknown task ${task}. Use ${[...knownTasks].join(', ')} or omit the task to list all.`);
+  const matched = catalog.filter((entry) => !tasks.length || tasks.some((task) => entry.tasks.includes(task)));
+  print(matched.map(({ id, name, tasks, category }) => ({ id, name, tasks, category })));
+}
+
+function selectCapabilities(ids) {
+  const catalog = capabilityIndex();
+  const selected = [...new Set(ids.flatMap((argument) => argument.toLowerCase().split(/[,，\s]+/).filter(Boolean)))];
+  requireValue(selected.length > 0, 'provide at least one capability id');
+  print(selected.map((id) => {
+    requireValue(catalog.has(id), `unknown capability ${id}. Run capabilities to list available ids.`);
+    return catalog.get(id);
+  }));
+}
+
+function matchUi(file) {
+  const { targets } = readJson(file) ?? {};
+  const requested = indexRows(targets, 'UI targets');
+  requireValue(requested.size > 0, 'provide at least one UI target');
+
+  const capabilities = [...capabilityIndex().values()].filter((entry) => entry.elements);
+  const taskTags = new Set(capabilities.flatMap((entry) => entry.tasks));
+  const elementTags = new Set(capabilities.flatMap((entry) => entry.elements));
+  const interactionTags = new Set(capabilities.flatMap((entry) => entry.interactions));
+  const results = [...requested.values()].map(({ id, task, element, interactions }) => {
+    requireValue(taskTags.has(task), `${id}: unknown UI task ${task}`);
+    requireValue(elementTags.has(element), `${id}: unknown UI element ${element}`);
+    requireValue(Array.isArray(interactions) && interactions.length > 0, `${id}: provide one or more interactions`);
+    const actions = [...new Set(interactions)];
+    for (const action of actions) requireValue(interactionTags.has(action), `${id}: unknown UI interaction ${action}`);
+
+    const matches = [];
+    const conditional = [];
+    const covered = new Set();
+    for (const entry of capabilities) {
+      if (!entry.tasks.includes(task) || !entry.elements.includes(element)) continue;
+      const matchedInteractions = actions.filter((action) => entry.interactions.includes(action));
+      const candidate = { id: entry.id, name: entry.name, matchedInteractions, interactions: entry.interactions };
+      if (matchedInteractions.length) {
+        matches.push(candidate);
+        for (const action of matchedInteractions) covered.add(action);
+      } else {
+        conditional.push(candidate);
+      }
+    }
+    matches.sort((left, right) => right.matchedInteractions.length - left.matchedInteractions.length);
+    const unmatchedInteractions = actions.filter((action) => !covered.has(action));
+    return { id, task, element, interactions: actions, matches, conditional, unmatchedInteractions };
+  });
+  print({ targets: results });
+}
+
 const [command, ...args] = process.argv.slice(2);
 try {
   if (command === 'collect' && args.length === 1) await collect(...args);
@@ -351,7 +441,10 @@ try {
   else if (command === 'tally' && args.length === 2) tally(...args);
   else if (command === 'compare-web' && args.length === 2) compareWeb(...args);
   else if (command === 'measure' && args.length === 1) measure(...args);
-  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | compare-web <before.json> <after.json> | measure <runs.json>');
+  else if (command === 'capabilities') listCapabilities(args);
+  else if (command === 'select-capabilities' && args.length > 0) selectCapabilities(args);
+  else if (command === 'match-ui' && args.length === 1) matchUi(args[0]);
+  else throw new Error('Usage: distill.mjs collect <source-dir> | collect-repo <repo-dir> <path> [...] | audit <manifest.json> | bundle <manifest.json> <new-output-dir> | pair <cases.json> <baseline-dir> <candidate-dir> <new-output-dir> | tally <key.json> <verdicts.json> | compare-web <before.json> <after.json> | measure <runs.json> | capabilities [task ...] | select-capabilities <id> [...] | match-ui <requirements.json>');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
